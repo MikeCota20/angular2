@@ -1,0 +1,91 @@
+<!-- lista de productos -->
+<div class="card text-center" [class.section-invisible]="formularioVisible">
+  <div class="row fw-bold p-3">
+    <div class="col-md-8">
+      <div class="row">
+        <div class="col-12">
+          @for (elemento of pasteles; track elemento; let indiceActual = $index) {
+            <app-tarjeta 
+              [indice]="indiceActual" 
+              (selectedCard)="recibirValor($event)" 
+              [myCard]="elemento">
+            </app-tarjeta>
+          }
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 justify-content-center d-flex p-3">
+          <button type="button" class="btn btn-primary" (click)="flipformulario()">Agregar nuevo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-body h-100">
+        <h4>Ingredientes</h4>
+        <ul class="text-start">
+          @for(ingredientes of pasteles[indiceSeleccionado].ingredientes; track ingredientes) {
+            <li>{{ingredientes}}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- formulario -->
+<div class="row" [class.section-invisible]="!formularioVisible">
+  <div class="col-12 justify-content-center d-flex p-3">
+    <form (ngSubmit)="guardarProducto()">
+      <div class="mb-3">
+        <label for="imageName" class="form-label">Nombre de la imagen</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="imageName" 
+          name="imageName" 
+          [(ngModel)]="imagen" 
+          required>
+        <small class="text-muted">Ejemplo: BM4.jpg</small>
+      </div>
+
+      <div class="mb-3">
+        <label for="titulo" class="form-label">Título</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="titulo" 
+          name="titulo" 
+          [(ngModel)]="titulo" 
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Descripción</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="description" 
+          name="description" 
+          [(ngModel)]="descripcion" 
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label for="ingredientes" class="form-label">Ingredientes (separados por coma)</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="ingredientes" 
+          name="ingredientes" 
+          [(ngModel)]="ingredientes">
+        <small class="text-muted">Ejemplo: Harina, Azúcar, Huevos</small>
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

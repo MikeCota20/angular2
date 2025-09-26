@@ -1,0 +1,15 @@
+<div class="card p-3" (click)="seleccionDeTarjeta()">
+  <div class="row g-3">
+    <div class="col-4 text-center">
+      <img class="rounded" [src]="myCard.imagen" alt="{{myCard.titulo}}" height="200" width="200">
+    </div>
+    <div class="col-8">
+      <div class="text-center mb-2">
+        <h1>{{myCard.titulo}}</h1>
+      </div>
+      <div>
+        <p>{{myCard.description}}</p>
+      </div>
+    </div>
+  </div>
+</div>
